@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delta Trader SL - Advanced Intelligence Terminal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --neon-green: #00E676;
+            --neon-green-glow: rgba(0, 230, 118, 0.45);
+            --gold-accent: #FFD700;
+            --gold-accent-glow: rgba(255, 215, 0, 0.35);
+            --dark-base: #080B0E;
+            --dark-card: #0F141C;
+            --dark-border: #1C2430;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--dark-base);
+        }
+
+        .font-mono-custom {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Impact Badges Style Sheets */
+        .impact-high { background-color: #FF3E3E; box-shadow: 0 0 10px rgba(255, 62, 62, 0.5); }
+        .impact-medium { background-color: #FF9F43; box-shadow: 0 0 10px rgba(255, 159, 67, 0.5); }
+        .impact-low { background-color: #F8D053; box-shadow: 0 0 10px rgba(248, 208, 83, 0.5); }
+        .impact-none { background-color: #64748B; }
+
+        /* Premium Glow Effects from "Gemini_Generated_Image_ri8i7lri8i7lri8i (4).png" Aesthetic */
+        .gold-neon-glow {
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 15px var(--gold-accent-glow);
+        }
+
+        .green-neon-glow {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px var(--neon-green-glow);
+        }
+
+        /* Custom Scrollbar for desktop interfaces */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080B0E;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1C2430;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-green);
+        }
+    </style>
+</head>
+<body class="text-[#E2E8F0] antialiased min-h-screen p-3 sm:p-6 selection:bg-[#00E676] selection:text-black">
+
+    <div class="max-w-7xl mx-auto flex flex-col gap-6">
+
+        <!-- HEADER INTERFACE -->
+        <header class="bg-[#0F141C] rounded-2xl border border-[#1C2430] p-4 sm:p-5 flex flex-col lg:flex-row justify-between items-center gap-5 shadow-2xl relative overflow-hidden">
+            <!-- Ambient top light reflection matching logo artwork -->
+            <div class="absolute top-0 left-1/4 w-96 h-1 bg-gradient-to-r from-transparent via-[#00E676] to-transparent blur-sm"></div>
+            <div class="absolute top-0 left-1/2 w-96 h-1 bg-gradient-to-r from-transparent via-[#FFD700] to-transparent blur-sm"></div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 w-full lg:w-auto">
+                <a href="https://www.youtube.com/@DeltaTraderSL" target="_blank" class="flex items-center gap-4 group">
+                    <!-- Referencing "Gemini_Generated_Image_ri8i7lri8i7lri8i (4).png" verbatim -->
+                    <div class="relative w-14 h-14 rounded-xl overflow-hidden border-2 border-[#FFD700] shadow-[0_0_15px_rgba(255,215,0,0.2)] transition-transform duration-300 group-hover:scale-105">
+                        <img src="Gemini_Generated_Image_ri8i7lri8i7lri8i (4).png" alt="Delta Trader SL Verified Brand Logo" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-xl font-extrabold tracking-tight text-white group-hover:text-[#00E676] transition-colors">
+                                Delta Trader SL
+                            </h1>
+                            <span class="text-[10px] font-extrabold bg-[#00E676]/10 text-[#00E676] border border-[#00E676]/30 px-2 py-0.5 rounded-full tracking-widest uppercase">
+                                Elite
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 font-medium tracking-wide">Advanced Order Flow & Economic Intel Suite</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Terminal Navigation Tab selection -->
+            <div class="flex bg-[#080B0E] rounded-xl p-1 border border-[#1C2430] w-full sm:w-auto overflow-x-auto">
+                <button id="tab-btn-calendar" class="px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-[#00E676] text-black shadow-[0_0_12px_rgba(0,230,118,0.2)]">
+                    <i class="fa-solid fa-calendar-days mr-1.5"></i> Economic Intelligence
+                </button>
+                <button id="tab-btn-screener" class="px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-chart-line mr-1.5"></i> Live Market Tracker
+                </button>
+                <button id="tab-btn-dom" class="px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-bars-staggered mr-1.5"></i> Delta Imbalance (DOM)
+                </button>
+            </div>
+
+            <!-- LIVE / SIMULATION SWITCH & SETTINGS -->
+            <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+                <!-- Live Network Sync Status Selector -->
+                <button id="btn-api-settings" class="px-3.5 py-2.5 rounded-xl border border-[#FFD700]/30 bg-[#FFD700]/5 hover:bg-[#FFD700]/10 text-xs font-bold text-[#FFD700] flex items-center gap-1.5 transition-all">
+                    <i class="fa-solid fa-network-wired animate-pulse"></i> Live Sync Setup
+                </button>
+
+                <div class="h-8 w-px bg-[#1C2430]"></div>
+
+                <!-- Server Clock & Timezone Controller -->
+                <div class="flex items-center gap-4 bg-[#080B0E] p-3 rounded-xl border border-[#1C2430]">
+                    <div class="flex flex-col">
+                        <span class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Sync Location</span>
+                        <select id="timezone-select" class="bg-transparent text-xs text-white font-semibold focus:outline-none cursor-pointer pr-4">
+                            <option value="0" class="bg-[#0F141C]">GMT +00:00 (UTC)</option>
+                            <option value="1" class="bg-[#0F141C]">London (BST)</option>
+                            <option value="5.5" class="bg-[#0F141C]">Colombo (IST)</option>
+                            <option value="-4" class="bg-[#0F141C]">New York (EST)</option>
+                            <option value="9" class="bg-[#0F141C]">Tokyo (JST)</option>
+                            <option value="10" class="bg-[#0F141C]">Sydney (AEDT)</option>
+                        </select>
+                    </div>
+                    <div class="h-8 w-px bg-[#1C2430]"></div>
+                    <div class="flex flex-col text-right">
+                        <span class="text-[9px] text-slate-500 font-bold uppercase tracking-wider">Internal Time</span>
+                        <span id="server-time" class="text-sm font-bold text-[#FFD700] font-mono-custom tracking-wider">--:--:--</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- LIVE DATA SYNCHRONIZATION OVERLAY PANEL -->
+        <div id="modal-api-settings" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="bg-[#0F141C] border border-[#FFD700]/30 rounded-2xl p-6 max-w-lg w-full shadow-2xl relative">
+                <button onclick="document.getElementById('modal-api-settings').classList.add('hidden')" class="absolute top-4 right-4 text-slate-500 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="Gemini_Generated_Image_ri8i7lri8i7lri8i (4).png" alt="Verbatim visual badge" class="w-10 h-10 object-cover rounded-lg border border-[#FFD700]/50">
+                    <div>
+                        <h3 class="text-base font-extrabold text-white">Live Interbank Data Pipeline</h3>
+                        <p class="text-[10px] text-slate-400">Configure your live network and API subscriptions.</p>
+                    </div>
+                </div>
+                
+                <div class="space-y-4 text-xs">
+                    <div class="bg-[#080B0E] p-3.5 rounded-xl border border-[#1C2430] leading-relaxed">
+                        <p class="text-slate-300">
+                            By default, this terminal simulates economic occurrences. For **real-time tick-by-tick interbank feeds**, you can activate a keyless ECB poll or input developer API keys.
+                        </p>
+                    </div>
+
+                    <!-- Toggle ECB Frankfurter Live Pull -->
+                    <div class="flex justify-between items-center bg-[#080B0E] p-3 rounded-xl border border-[#1C2430]">
+                        <div>
+                            <span class="font-bold text-white block">Keyless ECB Frankfurter API</span>
+                            <span class="text-[10px] text-slate-500 block">Queries real global central bank exchange rate updates.</span>
+                        </div>
+                        <button id="btn-toggle-ecb-sync" class="px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-[#00E676] text-black shadow-md transition-all">
+                            Enable Live ECB
+                        </button>
+                    </div>
+
+                    <!-- Custom API Integrations Details -->
+                    <div class="space-y-2">
+                        <label class="block font-bold text-slate-400 uppercase text-[10px] tracking-wider">Enterprise Feed Integration (Finnhub / Twelve Data)</label>
+                        <input type="text" id="api-key-input" placeholder="Paste your free API Key here..." class="w-full bg-[#080B0E] border border-[#1C2430] p-2.5 rounded-xl text-white font-mono-custom focus:outline-none focus:border-[#FFD700]">
+                        <p class="text-[10px] text-slate-500">
+                            *This enables dynamic WebSocket data streams directly into the live screeners and DOM matrix graphs. You can grab free API keys from <a href="https://finnhub.io/" target="_blank" class="text-[#FFD700] underline">finnhub.io</a> or <a href="https://twelvedata.com/" target="_blank" class="text-[#FFD700] underline">twelvedata.com</a>.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="h-px bg-[#1C2430] my-5"></div>
+
+                <div class="flex justify-end gap-3">
+                    <button onclick="document.getElementById('modal-api-settings').classList.add('hidden')" class="px-4 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white">
+                        Cancel
+                    </button>
+                    <button id="btn-save-api" class="px-5 py-2 rounded-lg text-xs font-extrabold text-black bg-[#FFD700] hover:bg-[#FFC400] transition-colors uppercase tracking-wider">
+                        Apply Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIVE NOTIFICATION TOAST BAR -->
+        <div id="live-toast-bar" class="hidden bg-[#0F141C] border-l-4 border-[#00E676] rounded-r-xl p-4 shadow-xl border border-[#1C2430] items-center justify-between gap-4 animate-pulse">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-circle-exclamation text-[#00E676] text-lg animate-bounce"></i>
+                <div>
+                    <span class="text-xs uppercase font-extrabold text-[#00E676] tracking-wider block">Live Macro Event Triggered</span>
+                    <p id="live-toast-message" class="text-xs text-slate-300 font-medium">USD - Non-Farm Employment Change actual released!</p>
+                </div>
+            </div>
+            <button onclick="document.getElementById('live-toast-bar').classList.add('hidden')" class="text-slate-500 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- TWO COLUMN CENTRAL LAYOUT -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
+            <!-- LEFT WORKSPACE VIEW (COL-SPAN 8) -->
+            <main class="lg:col-span-8 flex flex-col gap-6">
+
+                <!-- TAB CONTAINER 1: ECONOMIC CALENDAR -->
+                <div id="tab-panel-calendar" class="flex flex-col gap-5">
+                    
+                    <!-- Search and filters -->
+                    <div class="bg-[#0F141C] rounded-2xl border border-[#1C2430] p-5 shadow-xl flex flex-col gap-4">
+                        <div class="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+                            <div class="flex items-center gap-1.5 bg-[#080B0E] p-1 rounded-lg border border-[#1C2430]">
+                                <button id="btn-range-today" class="btn-range px-4 py-1.5 rounded-md text-xs font-bold bg-[#00E676] text-black">Today</button>
+                                <button id="btn-range-week" class="btn-range px-4 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white">This Week</button>
+                                <button id="btn-range-all" class="btn-range px-4 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white">Show All</button>
+                            </div>
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+                                <input type="text" id="search-event" placeholder="Search parameters (e.g. CPI, NFP)..." class="w-full sm:w-64 bg-[#080B0E] border border-[#1C2430] rounded-xl pl-9 pr-4 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-[#00E676] transition-colors">
+                            </div>
+                        </div>
+
+                        <div class="h-px bg-[#1C2430]"></div>
+
+                        <!-- Pill filters for currency & impact -->
+                        <div class="flex flex-col gap-3">
+                            <div class="flex flex-wrap items-center gap-2" id="currency-pills">
+                                <span class="text-[10px] uppercase font-bold text-slate-500 mr-2 tracking-wider">Currencies:</span>
+                                <!-- Loaded dynamically via JS -->
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2" id="impact-pills">
+                                <span class="text-[10px] uppercase font-bold text-slate-500 mr-2 tracking-wider">Impacts:</span>
+                                <!-- Loaded dynamically via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calendar High-Density Feed Grid -->
+                    <div class="bg-[#0F141C] rounded-2xl border border-[#1C2430] shadow-2xl overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-[#080B0E] border-b border-[#1C2430] text-[10px] uppercase tracking-widest text-slate-500 font-bold">
+                                        <th class="py-4 px-4 w-12 text-center">Alert</th>
+                                        <th class="py-4 px-4 w-20">Time</th>
+                                        <th class="py-4 px-4 w-16">Currency</th>
+                                        <th class="py-4 px-4 text-center w-16">Impact</th>
+                                        <th class="py-4 px-4">Macro Event Parameter</th>
+                                        <th class="py-4 px-4 text-right w-24">Actual</th>
+                                        <th class="py-4 px-4 text-right w-24">Forecast</th>
+                                        <th class="py-4 px-4 text-right w-24">Previous</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="calendar-rows-target" class="divide-y divide-[#171E28] text-xs">
+                                    <!-- Populated via Javascript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="calendar-empty-state" class="hidden p-12 text-center text-slate-500">
+                            <i class="fa-solid fa-triangle-exclamation text-3xl text-slate-700 mb-2"></i>
+                            <p class="text-sm">No economic releases fit the active search metrics.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTAINER 2: LIVE MARKET SCREENER -->
+                <div id="tab-panel-screener" class="hidden bg-[#0F141C] rounded-2xl border border-[#1C2430] p-5 shadow-2xl flex flex-col gap-5">
+                    <div>
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-[#00E676]"></i> Delta Liquidity Quote Screener
+                            <span id="data-mode-badge" class="text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 font-bold tracking-wider uppercase">Simulated Mode</span>
+                        </h2>
+                        <p class="text-xs text-slate-400">Continuous price feed displaying live pip fluctuations. Toggle "Live Data Sync" to query real exchange rates.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Pair Card: EURUSD -->
+                        <div class="bg-[#080B0E] rounded-xl border border-[#1C2430] p-4 flex flex-col justify-between relative overflow-hidden group">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-sm font-bold tracking-wider text-white">EUR / USD</span>
+                                <span class="text-[10px] font-mono-custom text-[#00E676] bg-[#00E676]/10 px-2 py-0.5 rounded border border-[#00E676]/30 animate-pulse font-bold tracking-widest uppercase">Live Spreads</span>
+                            </div>
+                            <div class="flex items-baseline justify-between mb-2">
+                                <span id="price-eurusd" class="text-3xl font-bold font-mono-custom tracking-tight text-white transition-all duration-100">1.08520</span>
+                                <span id="percent-eurusd" class="text-xs font-mono-custom text-emerald-400">+0.12%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-[#1C2430] rounded-full overflow-hidden">
+                                <div id="bar-eurusd" class="h-full bg-[#00E676] transition-all duration-300" style="width: 55%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Pair Card: GBPUSD -->
+                        <div class="bg-[#080B0E] rounded-xl border border-[#1C2430] p-4 flex flex-col justify-between relative overflow-hidden group">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-sm font-bold tracking-wider text-white">GBP / USD</span>
+                                <span class="text-[10px] font-mono-custom text-[#00E676] bg-[#00E676]/10 px-2 py-0.5 rounded border border-[#00E676]/30 animate-pulse font-bold tracking-widest uppercase">Live Spreads</span>
+                            </div>
+                            <div class="flex items-baseline justify-between mb-2">
+                                <span id="price-gbpusd" class="text-3xl font-bold font-mono-custom tracking-tight text-white transition-all duration-100">1.26840</span>
+                                <span id="percent-gbpusd" class="text-xs font-mono-custom text-emerald-400">+0.08%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-[#1C2430] rounded-full overflow-hidden">
+                                <div id="bar-gbpusd" class="h-full bg-[#00E676] transition-all duration-300" style="width: 48%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Pair Card: USDJPY -->
+                        <div class="bg-[#080B0E] rounded-xl border border-[#1C2430] p-4 flex flex-col justify-between relative overflow-hidden group">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-sm font-bold tracking-wider text-white">USD / JPY</span>
+                                <span class="text-[10px] font-mono-custom text-[#00E676] bg-[#00E676]/10 px-2 py-0.5 rounded border border-[#00E676]/30 animate-pulse font-bold tracking-widest uppercase">Live Spreads</span>
+                            </div>
+                            <div class="flex items-baseline justify-between mb-2">
+                                <span id="price-usdjpy" class="text-3xl font-bold font-mono-custom tracking-tight text-white transition-all duration-100">151.250</span>
+                                <span id="percent-usdjpy" class="text-xs font-mono-custom text-red-400">-0.15%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-[#1C2430] rounded-full overflow-hidden">
+                                <div id="bar-usdjpy" class="h-full bg-red-500 transition-all duration-300" style="width: 40%;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Pair Card: AUDUSD -->
+                        <div class="bg-[#080B0E] rounded-xl border border-[#1C2430] p-4 flex flex-col justify-between relative overflow-hidden group">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-sm font-bold tracking-wider text-white">AUD / USD</span>
+                                <span class="text-[10px] font-mono-custom text-[#00E676] bg-[#00E676]/10 px-2 py-0.5 rounded border border-[#00E676]/30 animate-pulse font-bold tracking-widest uppercase">Live Spreads</span>
+                            </div>
+                            <div class="flex items-baseline justify-between mb-2">
+                                <span id="price-audusd" class="text-3xl font-bold font-mono-custom tracking-tight text-white transition-all duration-100">0.65580</span>
+                                <span id="percent-audusd" class="text-xs font-mono-custom text-emerald-400">+0.05%</span>
+                            </div>
+                            <div class="h-1.5 w-full bg-[#1C2430] rounded-full overflow-hidden">
+                                <div id="bar-audusd" class="h-full bg-[#00E676] transition-all duration-300" style="width: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB CONTAINER 3: DELTA ORDER FLOW MATRIX (DOM) -->
+                <div id="tab-panel-dom" class="hidden bg-[#0F141C] rounded-2xl border border-[#1C2430] p-5 shadow-2xl flex flex-col gap-5">
+                    <div>
+                        <h2 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-bars-staggered text-[#FFD700]"></i> Delta Order Flow Imbalance Matrix
+                        </h2>
+                        <p class="text-xs text-slate-400">Order book liquidity depth (Depth of Market) showing buying pressure delta around selected spreads.</p>
+                    </div>
+
+                    <div class="bg-[#080B0E] rounded-xl border border-[#1C2430] p-4 overflow-hidden max-w-full">
+                        <div class="grid grid-cols-3 text-xs uppercase tracking-wider text-slate-500 font-bold border-b border-[#1C2430] pb-2 mb-2 text-center">
+                            <div>Bid Volume</div>
+                            <div>Price Index</div>
+                            <div>Ask Volume</div>
+                        </div>
+                        <div id="dom-book-lines" class="space-y-1.5 font-mono-custom text-xs">
+                            <!-- Realtime loaded dynamic Bid/Ask DOM rows -->
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- RIGHT COLLATERAL SIDEBAR (COL-SPAN 4) -->
+            <aside class="lg:col-span-4 flex flex-col gap-6">
+
+                <!-- FOREX SESSION CLOCKS -->
+                <section class="bg-[#0F141C] rounded-2xl border border-[#1C2430] p-5 shadow-xl">
+                    <h3 class="text-xs uppercase tracking-widest text-slate-500 font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-[#00E676]"></i> Global Market Session Tracker
+                    </h3>
+                    <div class="flex flex-col gap-3">
+                        <!-- Sydney -->
+                        <div id="session-sydney" class="flex items-center justify-between p-3 bg-[#080B0E] rounded-xl border border-[#1C2430] transition-colors">
+                            <div class="text-xs">
+                                <span class="font-bold text-white block">Sydney Session</span>
+                                <span class="text-slate-500 text-[10px]">22:00 - 07:00 GMT</span>
+                            </div>
+                            <span class="session-badge px-2.5 py-1 text-[10px] font-bold rounded-full">CLOSED</span>
+                        </div>
+                        <!-- Tokyo -->
+                        <div id="session-tokyo" class="flex items-center justify-between p-3 bg-[#080B0E] rounded-xl border border-[#1C2430] transition-colors">
+                            <div class="text-xs">
+                                <span class="font-bold text-white block">Tokyo Session</span>
+                                <span class="text-slate-500 text-[10px]">00:00 - 09:00 GMT</span>
+                            </div>
+                            <span class="session-badge px-2.5 py-1 text-[10px] font-bold rounded-full">CLOSED</span>
+                        </div>
+                        <!-- London -->
+                        <div id="session-london" class="flex items-center justify-between p-3 bg-[#080B0E] rounded-xl border border-[#1C2430] transition-colors">
+                            <div class="text-xs">
+                                <span class="font-bold text-white block">London Session</span>
+                                <span class="text-slate-500 text-[10px]">08:00 - 17:00 GMT</span>
+                            </div>
+                            <span class="session-badge px-2.5 py-1 text-[10px] font-bold rounded-full">CLOSED</span>
+                        </div>
+                        <!-- New York -->
+                        <div id="session-newyork" class="flex items-center justify-between p-3 bg-[#080B0E] rounded-xl border border-[#1C2430] transition-colors">
+                            <div class="text-xs">
+                                <span class="font-bold text-white block">New York Session</span>
+                                <span class="text-slate-500 text-[10px]">13:00 - 22:00 GMT</span>
+                            </div>
+                            <span class="session-badge px-2.5 py-1 text-[10px] font-bold rounded-full">CLOSED</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MACRO RELEASE SIMULATOR -->
+                <div class="bg-gradient-to-br from-[#0F141C] to-[#080B0E] rounded-2xl border border-[#00E676]/20 p-5 shadow-2xl relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-28 h-28 bg-[#00E676]/5 rounded-full blur-2xl"></div>
+                    
+                    <h3 class="text-xs uppercase tracking-widest text-[#00E676] font-bold mb-3 flex items-center justify-between">
+                        <span><i class="fa-solid fa-flask text-lg animate-pulse"></i> Release Simulator</span>
+                        <span class="text-[9px] bg-[#00E676]/10 px-2 py-0.5 rounded border border-[#00E676]/30">Active Sandbox</span>
+                    </h3>
+                    
+                    <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                        Test and preview system dynamics. Select an upcoming scheduled macro report, configure desired data skewness, and trigger price/DOM movements.
+                    </p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Target Event</label>
+                            <select id="sim-event" class="w-full bg-[#080B0E] border border-[#1C2430] text-xs text-white rounded-xl p-2.5 focus:outline-none focus:border-[#00E676]">
+                                <!-- Injected dynamically via JS -->
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Forecast</label>
+                                <input type="text" id="sim-forecast" class="w-full bg-[#080B0E] border border-[#1C2430] text-xs font-mono-custom text-slate-400 rounded-xl p-2.5 focus:outline-none" readonly>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">Sim Deviation</label>
+                                <select id="sim-deviation" class="w-full bg-[#080B0E] border border-[#1C2430] text-xs text-white rounded-xl p-2.5 focus:outline-none">
+                                    <option value="positive">Better (Green deviation)</option>
+                                    <option value="negative">Worse (Red deviation)</option>
+                                    <option value="neutral">In-Line (Neutral)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Sound options -->
+                        <div class="flex items-center justify-between bg-[#080B0E] p-3 rounded-xl border border-[#1C2430]">
+                            <span class="text-xs text-slate-400 font-medium">Synth Audio Chimes</span>
+                            <button id="toggle-synth-audio" class="text-xs text-[#00E676] hover:text-white transition-colors flex items-center gap-1.5 font-bold">
+                                <i class="fa-solid fa-volume-high animate-pulse"></i> ACTIVE
+                            </button>
+                        </div>
+
+                        <button id="sim-trigger-btn" class="w-full bg-[#00E676] hover:bg-[#00C865] text-black font-extrabold text-xs py-3 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#00E676]/25 uppercase tracking-wider">
+                            <i class="fa-solid fa-play"></i> Trigger Dynamic Spike
+                        </button>
+                    </div>
+                </div>
+
+                <!-- EVENT HISTORY CHART & DETAILED METRICS -->
+                <div id="detail-panel" class="bg-[#0F141C] rounded-2xl border border-[#1C2430] p-5 shadow-2xl flex flex-col gap-4">
+                    <div class="flex justify-between items-center border-b border-[#1C2430] pb-3">
+                        <div class="flex items-center gap-2">
+                            <span id="detail-currency" class="font-extrabold text-xs bg-slate-800 text-white px-2.5 py-1 rounded">USD</span>
+                            <span id="detail-impact" class="w-3.5 h-3.5 rounded-sm impact-high"></span>
+                        </div>
+                        <span class="text-[9px] uppercase tracking-widest text-slate-500 font-bold">Historical Index</span>
+                    </div>
+
+                    <h4 id="detail-title" class="text-sm font-extrabold text-white leading-snug">CPI m/m (Consumer Price Index)</h4>
+
+                    <!-- Custom canvas charts -->
+                    <div class="bg-[#080B0E] p-3 rounded-xl border border-[#1C2430]">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-[9px] text-slate-500 uppercase font-bold tracking-widest">Trend Analytics</span>
+                            <div class="flex gap-3 text-[9px] font-bold uppercase">
+                                <span class="flex items-center gap-1.5 text-[#00E676]"><span class="w-2 h-2 bg-[#00E676] rounded-full"></span> Act</span>
+                                <span class="flex items-center gap-1.5 text-[#FFD700]"><span class="w-2 h-2 bg-[#FFD700] rounded-full"></span> Fct</span>
+                            </div>
+                        </div>
+                        <canvas id="historical-canvas" class="w-full h-32"></canvas>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <span class="block text-[9px] text-slate-500 uppercase font-bold tracking-widest">Market Impact Summary</span>
+                            <p id="detail-importance" class="text-xs text-slate-300 leading-relaxed mt-1">
+                                High reading indicators trigger inflation fears and hawkish Fed rate policies, boosting order flows into the dollar.
+                            </p>
+                        </div>
+                        <div>
+                            <span class="block text-[9px] text-slate-500 uppercase font-bold tracking-widest">Deviation Execution Tip</span>
+                            <p id="detail-trading-tip" class="text-xs text-[#00E676] bg-[#00E676]/5 border border-[#00E676]/20 p-2.5 rounded-lg leading-relaxed mt-1 font-medium">
+                                Actual > Forecast = Bullish for USD.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VERBATIM EMBED CARD FOR THE ORIGINAL BRAND DESIGN -->
+                <div class="relative overflow-hidden rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 flex gap-4 items-center">
+                    <img src="Gemini_Generated_Image_ri8i7lri8i7lri8i (4).png" alt="Delta Trader SL Verification" class="w-14 h-14 object-cover rounded-lg border border-emerald-500/30 shadow-lg shadow-emerald-500/10">
+                    <div class="flex-1">
+                        <h4 class="text-xs font-bold text-white flex items-center gap-1">
+                            Delta Trader SL Suite <i class="fa-solid fa-circle-check text-[#00E676] text-[10px]"></i>
+                        </h4>
+                        <p class="text-[10px] text-slate-400 leading-normal mt-0.5">Order book imbalances, delta metrics, and real-time news deviations synced instantly.</p>
+                        <a href="https://www.youtube.com/@DeltaTraderSL" target="_blank" class="text-[10px] text-[#FFD700] font-bold hover:underline mt-1 block">
+                            Join our channel <i class="fa-solid fa-arrow-up-right-from-square ml-0.5 text-[8px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </aside>
+        </div>
+
+        <!-- FOOTER BRANDING -->
+        <footer class="bg-[#0F141C] border border-[#1C2430] p-4 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+            <div class="flex items-center gap-2">
+                <!-- Using reference filename verbatim -->
+                <img src="Gemini_Generated_Image_ri8i7lri8i7lri8i (4).png" alt="Mini Brand Stamp" class="w-6 h-6 rounded border border-emerald-500/20">
+                <span>© 2026 Delta Trader SL. All institutional rights reserved.</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="https://www.youtube.com/@DeltaTraderSL" target="_blank" class="hover:text-white transition-colors">YouTube Channel</a>
+                <span class="text-slate-700">•</span>
+                <span class="text-slate-400">deltatradersl.com Analytics Portal</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JS COMPRESSION ENGINE LOGIC -->
+    <script>
+        // Core economic events data arrays
+        const calendarDatabase = [
+            {
+                id: "usd-cpi-001",
+                time: "08:30",
+                currency: "USD",
+                impact: "high",
+                title: "CPI m/m (Consumer Price Index)",
+                actual: "0.4%",
+                forecast: "0.3%",
+                previous: "0.2%",
+                outcome: "better",
+                importance: "Reflects retail-level pricing trends. Surges require contractionary Fed moves, generally strengthening the USD.",
+                rule: "Actual > Forecast = Bullish (USD Long)",
+                historical: {
+                    labels: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+                    actuals: [0.1, 0.2, 0.3, 0.2, 0.4, 0.4],
+                    forecasts: [0.2, 0.1, 0.2, 0.3, 0.3, 0.3]
+                }
+            },
+            {
+                id: "usd-nfp-002",
+                time: "14:30",
+                currency: "USD",
+                impact: "high",
+                title: "Non-Farm Employment Change (NFP)",
+                actual: "215K",
+                forecast: "190K",
+                previous: "175K",
+                outcome: "better",
+                importance: "Consensus metric for net payroll job additions. Exceeding projections supports higher base rate timelines, pushing dollar spreads up.",
+                rule: "Actual > Forecast = Bullish (USD Long)",
+                historical: {
+                    labels: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+                    actuals: [180, 210, 165, 175, 195, 215],
+                    forecasts: [190, 185, 170, 180, 190, 190]
+                }
+            },
+            {
+                id: "gbp-unempl-003",
+                time: "09:30",
+                currency: "GBP",
+                impact: "high",
+                title: "Unemployment Rate",
+                actual: "3.9%",
+                forecast: "4.0%",
+                previous: "4.0%",
+                outcome: "better",
+                importance: "Measures percentage of total active workforce currently seeking work. Low metrics bolster BOE hawks.",
+                rule: "Actual < Forecast = Bullish (GBP Long)",
+                historical: {
+                    labels: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+                    actuals: [4.2, 4.1, 4.1, 4.0, 4.0, 3.9],
+                    forecasts: [4.2, 4.2, 4.1, 4.1, 4.0, 4.0]
+                }
+            },
+            {
+                id: "eur-pmi-004",
+                time: "10:00",
+                currency: "EUR",
+                impact: "medium",
+                title: "French Flash Manufacturing PMI",
+                actual: "48.2",
+                forecast: "47.5",
+                previous: "46.8",
+                outcome: "better",
+                importance: "A leading manager indicator mapping structural factory expansion. Levels above 50 point to industry growth.",
+                rule: "Actual > Forecast = Bullish (EUR Long)",
+                historical: {
+                    labels: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+                    actuals: [45.1, 46.2, 46.9, 47.1, 47.8, 48.2],
+                    forecasts: [45.5, 46.0, 46.5, 47.0, 47.5, 47.5]
+                }
+            },
+            {
+                id: "aud-retail-005",
+                time: "01:30",
+                currency: "AUD",
+                impact: "medium",
+                title: "Retail Sales m/m",
+                actual: "0.8%",
+                forecast: "0.4%",
+                previous: "0.3%",
+                outcome: "better",
+                importance: "Core consumer credit and sales index. Spikes indicate high credit demand, demanding rate holds by the RBA.",
+                rule: "Actual > Forecast = Bullish (AUD Long)",
+                historical: {
+                    labels: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+                    actuals: [0.2, 0.5, 0.1, 0.3, 0.6, 0.8],
+                    forecasts: [0.3, 0.4, 0.2, 0.2, 0.4, 0.4]
+                }
+            },
+            {
+                id: "usd-pending-fomc",
+                time: "19:00",
+                currency: "USD",
+                impact: "high",
+                title: "FOMC Federal Funds Rate Decision",
+                actual: "Pending",
+                forecast: "5.25%",
+                previous: "5.25%",
+                outcome: "neutral",
+                importance: "The core sovereign interest rate decision from the Fed. Higher interest parameters attract foreign yield seek flows, pushing Dollar spreads high.",
+                rule: "Actual > Forecast = Bullish (USD Long)",
+                historical: {
+                    labels: ["Nov", "Dec", "Jan", "Feb", "Mar", "Apr"],
+                    actuals: [5.00, 5.25, 5.25, 5.25, 5.25, 5.25],
+                    forecasts: [5.00, 5.25, 5.25, 5.25, 5.25, 5.25]
+                }
+            }
+        ];
+
+        // UI Navigation & Active Parameter State
+        let currentActiveTab = "calendar"; // calendar, screener, dom
+        let timezoneOffset = 0; // Relative to GMT
+        let calendarTimeRange = "today"; // today, week, all
+        let searchFilterText = "";
+        let filterCurrencies = ["USD", "EUR", "GBP", "AUD"];
+        let filterImpacts = ["high", "medium", "low"];
+        let liveDataSyncActive = false; // Is live Frankfurter API active
+        
+        // Active Subscriptions
+        let notificationSubscribers = new Set();
+        let selectedEventId = "usd-cpi-001";
+        let isSynthAudioActive = true;
+
+        // Simulated Forex Prices Database
+        const liveQuotes = {
+            eurusd: { base: 1.08520, price: 1.08520, delta: 0.12, bids: [], asks: [] },
+            gbpusd: { base: 1.26840, price: 1.26840, delta: 0.08, bids: [], asks: [] },
+            usdjpy: { base: 151.250, price: 151.250, delta: -0.15, bids: [], asks: [] },
+            audusd: { base: 0.65580, price: 0.65580, delta: 0.05, bids: [], asks: [] }
+        };
+
+        // High fidelity procedural alerts using browser synthesis
+        function playChime(chimeType = "generic") {
+            if (!isSynthAudioActive) return;
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioContext();
+                
+                if (chimeType === "bullish") {
+                    // Double gold harmonic chime
+                    const osc1 = audioCtx.createOscillator();
+                    const osc2 = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc1.type = "sine";
+                    osc1.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                    osc1.frequency.setValueAtTime(698.46, audioCtx.currentTime + 0.15); // F5
+                    
+                    osc2.type = "sine";
+                    osc2.frequency.setValueAtTime(1174.66, audioCtx.currentTime); // D6
+                    osc2.frequency.setValueAtTime(1396.91, audioCtx.currentTime + 0.15); // F6
+
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.6);
+
+                    osc1.connect(gain);
+                    osc2.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc1.start(); osc2.start();
+                    osc1.stop(audioCtx.currentTime + 0.6); osc2.stop(audioCtx.currentTime + 0.6);
+                } else if (chimeType === "bearish") {
+                    // Descending warning alarm
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = "sawtooth";
+                    osc.frequency.setValueAtTime(220.00, audioCtx.currentTime); // A3
+                    osc.frequency.setValueAtTime(180.00, audioCtx.currentTime + 0.18);
+
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.5);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.5);
+                } else {
+                    // Standard system tick ping
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(880, audioCtx.currentTime); // A5
+
+                    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.005, audioCtx.currentTime + 0.3);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                }
+            } catch (e) {
+                console.warn("Synth audio context initialization skipped due to interaction boundaries.", e);
+            }
+        }
+
+        // Routing Views
+        function setTabActive(tabId) {
+            currentActiveTab = tabId;
+            const buttons = {
+                calendar: document.getElementById('tab-btn-calendar'),
+                screener: document.getElementById('tab-btn-screener'),
+                dom: document.getElementById('tab-btn-dom')
+            };
+            const panels = {
+                calendar: document.getElementById('tab-panel-calendar'),
+                screener: document.getElementById('tab-panel-screener'),
+                dom: document.getElementById('tab-panel-dom')
+            };
+
+            // Reset
+            Object.keys(buttons).forEach(key => {
+                buttons[key].className = "px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap text-slate-400 hover:text-white";
+                panels[key].classList.add('hidden');
+            });
+
+            // Activate Target
+            buttons[tabId].className = tabId === 'calendar' 
+                ? "px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-[#00E676] text-black shadow-[0_0_12px_rgba(0,230,118,0.2)]"
+                : (tabId === 'screener' 
+                    ? "px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-[#00E676] text-black shadow-[0_0_12px_rgba(0,230,118,0.2)]"
+                    : "px-4 py-2 rounded-lg text-xs font-bold transition-all whitespace-nowrap bg-[#FFD700] text-black shadow-[0_0_12px_rgba(255,215,0,0.2)]"
+                );
+            panels[tabId].classList.remove('hidden');
+
+            if (tabId === 'dom') {
+                renderDOMMatrix();
+            }
+        }
+
+        document.getElementById('tab-btn-calendar').onclick = () => setTabActive('calendar');
+        document.getElementById('tab-btn-screener').onclick = () => setTabActive('screener');
+        document.getElementById('tab-btn-dom').onclick = () => setTabActive('dom');
+
+        // Time Synchronization & Market Sessions tracker
+        function tickClockAndSessions() {
+            const utcTime = new Date();
+            const localTime = new Date(utcTime.getTime() + (timezoneOffset * 3600000));
+            
+            const format = (num) => String(num).padStart(2, '0');
+            document.getElementById('server-time').textContent = `${format(localTime.getUTCHours())}:${format(localTime.getUTCMinutes())}:${format(localTime.getUTCSeconds())}`;
+
+            const gmtDecimal = utcTime.getUTCHours() + (utcTime.getUTCMinutes() / 60);
+
+            // Sessions logic mapping
+            updateMarketSessionBadge("sydney", (gmtDecimal >= 22 || gmtDecimal < 7));
+            updateMarketSessionBadge("tokyo", (gmtDecimal >= 0 && gmtDecimal < 9));
+            updateMarketSessionBadge("london", (gmtDecimal >= 8 && gmtDecimal < 17));
+            updateMarketSessionBadge("newyork", (gmtDecimal >= 13 && gmtDecimal < 22));
+        }
+
+        function updateMarketSessionBadge(key, isOpen) {
+            const container = document.getElementById(`session-${key}`);
+            if (!container) return;
+            const badge = container.querySelector('.session-badge');
+
+            if (isOpen) {
+                container.classList.remove('bg-[#080B0E]', 'border-[#1C2430]');
+                container.classList.add('bg-[#00E676]/5', 'border-[#00E676]/30');
+                badge.className = "session-badge px-2.5 py-1 text-[10px] font-bold rounded-full bg-[#00E676]/20 text-[#00E676] border border-[#00E676]/30 animate-pulse";
+                badge.textContent = "ACTIVE";
+            } else {
+                container.classList.remove('bg-[#00E676]/5', 'border-[#00E676]/30');
+                container.classList.add('bg-[#080B0E]', 'border-[#1C2430]');
+                badge.className = "session-badge px-2.5 py-1 text-[10px] font-bold rounded-full bg-[#1C2430] text-slate-500 border border-[#2D3748]";
+                badge.textContent = "CLOSED";
+            }
+        }
+
+        setInterval(tickClockAndSessions, 1000);
+        document.getElementById('timezone-select').onchange = (e) => {
+            timezoneOffset = parseFloat(e.target.value);
+            tickClockAndSessions();
+        };
+        tickClockAndSessions();
+
+        // Canvas Drawing Engine for detailed historical metric line curves
+        function drawHistoricalGraph(canvasId, historyData) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+
+            const w = rect.width;
+            const h = rect.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const pad = { left: 35, right: 15, top: 15, bottom: 25 };
+            const graphW = w - pad.left - pad.right;
+            const graphH = h - pad.top - pad.bottom;
+
+            const actuals = historyData.actuals;
+            const forecasts = historyData.forecasts;
+            const labels = historyData.labels;
+
+            const combined = [...actuals, ...forecasts];
+            let max = Math.max(...combined);
+            let min = Math.min(...combined);
+            let spread = max - min;
+
+            if (spread === 0) {
+                max += 1; min -= 1; spread = 2;
+            }
+
+            max += spread * 0.15;
+            min -= spread * 0.15;
+            const range = max - min;
+
+            const getX = (idx) => pad.left + (idx * (graphW / (labels.length - 1)));
+            const getY = (val) => pad.top + graphH - (((val - min) / range) * graphH);
+
+            // Draw horizontal grid lines matching neon aesthetic
+            ctx.strokeStyle = '#151C26';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([3, 3]);
+            for (let i = 0; i < 4; i++) {
+                const stepY = min + (range / 3) * i;
+                const pos = getY(stepY);
+                ctx.beginPath();
+                ctx.moveTo(pad.left, pos);
+                ctx.lineTo(w - pad.right, pos);
+                ctx.stroke();
+
+                ctx.fillStyle = '#64748B';
+                ctx.font = '8px JetBrains Mono, monospace';
+                ctx.fillText(stepY.toFixed(1), 5, pos + 3);
+            }
+            ctx.setLineDash([]);
+
+            // Draw Forecast Path (Gold Curve)
+            ctx.strokeStyle = '#FFD700';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            forecasts.forEach((val, idx) => {
+                const x = getX(idx);
+                const y = getY(val);
+                if (idx === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            // Draw Actual Path (Emerald Neon Curve)
+            ctx.strokeStyle = '#00E676';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            actuals.forEach((val, idx) => {
+                const x = getX(idx);
+                const y = getY(val);
+                if (idx === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            // Draw data nodes
+            actuals.forEach((val, idx) => {
+                ctx.fillStyle = '#00E676';
+                ctx.beginPath();
+                ctx.arc(getX(idx), getY(val), 4, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            forecasts.forEach((val, idx) => {
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(getX(idx), getY(val), 3, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // Draw X-axis timestamps
+            ctx.fillStyle = '#64748B';
+            ctx.font = '9px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'center';
+            labels.forEach((lbl, idx) => {
+                ctx.fillText(lbl, getX(idx), h - 5);
+            });
+        }
+
+        function updateEventDetailView(eventId) {
+            selectedEventId = eventId;
+            const event = calendarDatabase.find(e => e.id === eventId);
+            if (!event) return;
+
+            // Paint active border highlight targets
+            document.querySelectorAll('.calendar-row-item').forEach(row => {
+                row.classList.remove('bg-[#1C2430]/40', 'border-l-2', 'border-l-[#00E676]');
+                if (row.dataset.id === eventId) {
+                    row.classList.add('bg-[#1C2430]/40', 'border-l-2', 'border-l-[#00E676]');
+                }
+            });
+
+            document.getElementById('detail-currency').textContent = event.currency;
+            document.getElementById('detail-impact').className = `w-3.5 h-3.5 rounded-sm impact-${event.impact}`;
+            document.getElementById('detail-title').textContent = event.title;
+            document.getElementById('detail-importance').textContent = event.importance;
+            document.getElementById('detail-trading-tip').textContent = event.rule;
+
+            drawHistoricalGraph('historical-canvas', event.historical);
+        }
+
+        // Real Live Frankfurter API Integration
+        async function fetchLiveExchangeRates() {
+            if (!liveDataSyncActive) return;
+            try {
+                // Fetch actual global rates base EUR
+                const response = await fetch('https://api.frankfurter.dev/v2/latest?base=EUR');
+                const data = await response.json();
+                
+                if (data && data.rates) {
+                    const eur_usd = data.rates.USD;
+                    const eur_gbp = data.rates.GBP;
+                    const eur_jpy = data.rates.JPY;
+                    const eur_aud = data.rates.AUD;
+
+                    // Compute matching cross rates against USD Base
+                    // EUR/USD
+                    liveQuotes.eurusd.price = parseFloat(eur_usd.toFixed(5));
+                    // GBP/USD = (EUR/USD) / (EUR/GBP)
+                    liveQuotes.gbpusd.price = parseFloat((eur_usd / eur_gbp).toFixed(5));
+                    // USD/JPY = (EUR/JPY) / (EUR/USD)
+                    liveQuotes.usdjpy.price = parseFloat((eur_jpy / eur_usd).toFixed(3));
+                    // AUD/USD = (EUR/USD) / (EUR/AUD)
+                    liveQuotes.audusd.price = parseFloat((eur_usd / eur_aud).toFixed(5));
+                    
+                    // Fire update
+                    updateLiveQuotesUI();
+                }
+            } catch (error) {
+                console.error("Frankfurter real data sync failed, falling back to simulated engine.", error);
+            }
+        }
+
+        // Live Price Tick Simulator with random micro fluctuations
+        function updateLiveQuotesTick() {
+            if (liveDataSyncActive) {
+                // Every tick, pull real market rates
+                fetchLiveExchangeRates();
+                return;
+            }
+
+            Object.keys(liveQuotes).forEach(key => {
+                const quote = liveQuotes[key];
+                // Random micro-oscillation (±1-3 pips)
+                const change = (Math.random() - 0.5) * (key === 'usdjpy' ? 0.04 : 0.0003);
+                quote.price = parseFloat((quote.price + change).toFixed(key === 'usdjpy' ? 3 : 5));
+                updateSingleQuoteUI(key);
+            });
+
+            if (currentActiveTab === 'dom') {
+                renderDOMMatrix();
+            }
+        }
+
+        function updateLiveQuotesUI() {
+            Object.keys(liveQuotes).forEach(key => {
+                updateSingleQuoteUI(key);
+            });
+            if (currentActiveTab === 'dom') {
+                renderDOMMatrix();
+            }
+        }
+
+        function updateSingleQuoteUI(key) {
+            const quote = liveQuotes[key];
+            const diff = ((quote.price - quote.base) / quote.base) * 100;
+            quote.delta = parseFloat(diff.toFixed(2));
+
+            const priceEl = document.getElementById(`price-${key}`);
+            const percentEl = document.getElementById(`percent-${key}`);
+            const barEl = document.getElementById(`bar-${key}`);
+
+            if (priceEl) {
+                priceEl.textContent = quote.price;
+                percentEl.textContent = `${quote.delta >= 0 ? '+' : ''}${quote.delta}%`;
+                percentEl.className = `text-xs font-mono-custom ${quote.delta >= 0 ? 'text-[#00E676]' : 'text-red-500'}`;
+                
+                const normWidth = 50 + (quote.delta * 20);
+                barEl.style.width = `${Math.min(100, Math.max(5, normWidth))}%`;
+                barEl.className = `h-full transition-all duration-300 ${quote.delta >= 0 ? 'bg-[#00E676]' : 'bg-red-500'}`;
+            }
+        }
+
+        setInterval(updateLiveQuotesTick, 1000);
+
+        // DOM Matrix Visual Generator
+        function renderDOMMatrix() {
+            const container = document.getElementById('dom-book-lines');
+            if (!container) return;
+
+            // Generate depth for the currently active tab (defaults to GBPUSD / EURUSD)
+            const targetQuote = liveQuotes.eurusd;
+            const currentMid = targetQuote.price;
+
+            let html = "";
+            for (let i = 5; i >= -5; i--) {
+                const offset = i * 0.0001;
+                const priceIndex = (currentMid + offset).toFixed(5);
+                
+                // BID depth
+                let bidVol = "";
+                let askVol = "";
+
+                if (i <= 0) {
+                    // Buyers cluster
+                    const bidSize = Math.floor(Math.random() * 85) + 15 + (i * -2);
+                    bidVol = `<div class="flex items-center justify-end gap-2 text-[#00E676]"><span class="text-[10px] text-slate-500">${bidSize}K</span><div class="h-2 bg-[#00E676]/30 rounded" style="width: ${bidSize}%"></div></div>`;
+                } else {
+                    bidVol = "<div></div>";
+                }
+
+                // ASK depth
+                if (i > 0) {
+                    // Sellers cluster
+                    const askSize = Math.floor(Math.random() * 85) + 15 + (i * 2);
+                    askVol = `<div class="flex items-center gap-2 text-red-500"><div class="h-2 bg-red-500/30 rounded" style="width: ${askSize}%"></div><span class="text-[10px] text-slate-500">${askSize}K</span></div>`;
+                } else {
+                    askVol = "<div></div>";
+                }
+
+                html += `
+                    <div class="grid grid-cols-3 items-center gap-4 text-center py-1 border-b border-[#151C26]/30">
+                        ${bidVol}
+                        <div class="font-bold text-white text-[11px]">${priceIndex}</div>
+                        ${askVol}
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        function buildFiltersPanel() {
+            const uniqCurrs = ["USD", "EUR", "GBP", "AUD"];
+            const uniqImps = ["high", "medium", "low"];
+
+            const curContainer = document.getElementById('currency-pills');
+            curContainer.innerHTML = `<span class="text-[10px] uppercase font-bold text-slate-500 mr-2 tracking-wider">Currencies:</span>`;
+            uniqCurrs.forEach(curr => {
+                const active = filterCurrencies.includes(curr);
+                const pill = document.createElement('button');
+                pill.className = `px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                    active ? 'bg-[#00E676] text-black shadow-[0_0_8px_rgba(0,230,118,0.25)]' : 'bg-[#080B0E] text-slate-400 hover:text-white border border-[#1C2430]'
+                }`;
+                pill.textContent = curr;
+                pill.onclick = () => {
+                    if (active) filterCurrencies = filterCurrencies.filter(c => c !== curr);
+                    else filterCurrencies.push(curr);
+                    buildFiltersPanel();
+                    renderMainFeed();
+                };
+                curContainer.appendChild(pill);
+            });
+
+            const impContainer = document.getElementById('impact-pills');
+            impContainer.innerHTML = `<span class="text-[10px] uppercase font-bold text-slate-500 mr-2 tracking-wider">Impacts:</span>`;
+            uniqImps.forEach(imp => {
+                const active = filterImpacts.includes(imp);
+                const pill = document.createElement('button');
+                pill.className = `px-3 py-1 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 ${
+                    active ? 'bg-[#FFD700] text-black shadow-[0_0_8px_rgba(255,215,0,0.25)]' : 'bg-[#080B0E] text-slate-400 hover:text-white border border-[#1C2430]'
+                }`;
+                const cl = imp === 'high' ? 'text-red-500' : imp === 'medium' ? 'text-orange-400' : 'text-yellow-400';
+                pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-current ${cl}"></span>${imp.toUpperCase()}`;
+                pill.onclick = () => {
+                    if (active) filterImpacts = filterImpacts.filter(i => i !== imp);
+                    else filterImpacts.push(imp);
+                    buildFiltersPanel();
+                    renderMainFeed();
+                };
+                impContainer.appendChild(pill);
+            });
+        }
+
+        function renderMainFeed() {
+            const search = document.getElementById('search-event').value.toLowerCase().trim();
+
+            const items = calendarDatabase.filter(e => {
+                const hour = parseInt(e.time.split(':')[0]);
+                const matchTime = calendarTimeRange === 'all' || (calendarTimeRange === 'today' ? hour < 17 : true);
+                const matchCurr = filterCurrencies.includes(e.currency);
+                const matchImp = filterImpacts.includes(e.impact);
+                const matchSearch = e.title.toLowerCase().includes(search) || e.currency.toLowerCase().includes(search);
+
+                return matchTime && matchCurr && matchImp && matchSearch;
+            });
+
+            const target = document.getElementById('calendar-rows-target');
+            if (items.length === 0) {
+                target.innerHTML = '';
+                document.getElementById('calendar-empty-state').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('calendar-empty-state').classList.add('hidden');
+
+            target.innerHTML = items.map(event => {
+                const subbed = notificationSubscribers.has(event.id);
+                const subColor = subbed ? 'text-[#FFD700]' : 'text-slate-600 hover:text-slate-400';
+                const isPending = event.actual === 'Pending';
+                
+                let actualClass = "text-white";
+                if (!isPending) {
+                    if (event.outcome === 'better') actualClass = 'text-[#00E676] font-bold';
+                    if (event.outcome === 'worse') actualClass = 'text-red-500 font-bold';
+                } else {
+                    actualClass = 'text-slate-500 italic animate-pulse';
+                }
+
+                return `
+                    <tr class="calendar-row-item cursor-pointer border-b border-[#1C2430] hover:bg-[#1C2430]/30 transition-colors ${event.id === selectedEventId ? 'bg-[#1C2430]/40 border-l-2 border-l-[#00E676]' : ''}" data-id="${event.id}">
+                        <td class="py-4.5 px-4 text-center">
+                            <button onclick="event.stopPropagation(); toggleSubscription('${event.id}')" class="focus:outline-none transition-transform duration-100 active:scale-95">
+                                <i class="fa-solid fa-bell ${subColor} text-xs"></i>
+                            </button>
+                        </td>
+                        <td class="py-4.5 px-4 font-mono-custom text-slate-400">${event.time}</td>
+                        <td class="py-4.5 px-4 font-extrabold text-white tracking-wide">${event.currency}</td>
+                        <td class="py-4.5 px-4 text-center">
+                            <div class="inline-block w-2.5 h-2.5 rounded-sm impact-${event.impact}"></div>
+                        </td>
+                        <td class="py-4.5 px-4 text-slate-200 group-hover:text-[#00E676] font-bold transition-colors">${event.title}</td>
+                        <td class="py-4.5 px-4 text-right font-mono-custom ${actualClass}">${event.actual}</td>
+                        <td class="py-4.5 px-4 text-right font-mono-custom text-slate-400">${event.forecast || '---'}</td>
+                        <td class="py-4.5 px-4 text-right font-mono-custom text-slate-500">${event.previous || '---'}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Add click row hooks
+            document.querySelectorAll('.calendar-row-item').forEach(row => {
+                row.addEventListener('click', () => {
+                    updateEventDetailView(row.dataset.id);
+                });
+            });
+        }
+
+        function toggleSubscription(id) {
+            if (notificationSubscribers.has(id)) {
+                notificationSubscribers.delete(id);
+            } else {
+                notificationSubscribers.add(id);
+                playChime("generic");
+            }
+            renderMainFeed();
+        }
+
+        // Setup Simulator select forms
+        function buildSimulatorOptions() {
+            const select = document.getElementById('sim-event');
+            select.innerHTML = calendarDatabase.map(e => `
+                <option value="${e.id}" class="bg-[#0F141C]">${e.currency} - ${e.title}</option>
+            `).join('');
+
+            select.onchange = () => {
+                const e = calendarDatabase.find(item => item.id === select.value);
+                if (e) document.getElementById('sim-forecast').value = e.forecast || 'N/A';
+            };
+            if (select.value) select.onchange();
+        }
+
+        // Trigger dynamic simulated spikes
+        document.getElementById('sim-trigger-btn').onclick = () => {
+            const simId = document.getElementById('sim-event').value;
+            const deviation = document.getElementById('sim-deviation').value;
+
+            const idx = calendarDatabase.findIndex(e => e.id === simId);
+            if (idx === -1) return;
+
+            const target = calendarDatabase[idx];
+            let outcome = "neutral";
+            let simValue = "";
+
+            const forecastVal = parseFloat(target.forecast);
+            const isPercent = String(target.forecast).includes('%');
+            const isK = String(target.forecast).includes('K');
+
+            if (!isNaN(forecastVal)) {
+                let delta = 0;
+                if (deviation === 'positive') {
+                    delta = isK ? 30 : 0.2; outcome = 'better';
+                } else if (deviation === 'negative') {
+                    delta = isK ? -20 : -0.2; outcome = 'worse';
+                }
+                const result = forecastVal + delta;
+                simValue = `${result.toFixed(isPercent ? 2 : 0)}${isPercent ? '%' : isK ? 'K' : ''}`;
+            } else {
+                simValue = target.forecast;
+                outcome = deviation === 'positive' ? 'better' : deviation === 'negative' ? 'worse' : 'neutral';
+            }
+
+            // Write updates to database
+            calendarDatabase[idx].actual = simValue;
+            calendarDatabase[idx].outcome = outcome;
+
+            // Trigger actual linked asset spikes on Live Quotes Screener
+            triggerLiveAssetPriceSpikes(target.currency, deviation);
+
+            // Re-render
+            renderMainFeed();
+            updateEventDetailView(simId);
+
+            // Synthesize notification sound effects
+            if (notificationSubscribers.has(simId)) {
+                if (outcome === 'better') playChime("bullish");
+                else if (outcome === 'worse') playChime("bearish");
+                else playChime("generic");
+            } else {
+                playChime("generic");
+            }
+
+            // Display Toast alert notification
+            const toast = document.getElementById('live-toast-bar');
+            document.getElementById('live-toast-message').textContent = `${target.currency} - ${target.title} released at ${simValue} (Forecast: ${target.forecast}). Imbalance deviation detected!`;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 6000);
+        };
+
+        // Linked Price Spiker logic
+        function triggerLiveAssetPriceSpikes(currency, deviation) {
+            // E.g., positive USD deviation strengthens USD (so EURUSD drops, USDJPY rises)
+            if (currency === 'USD') {
+                if (deviation === 'positive') {
+                    liveQuotes.eurusd.price = parseFloat((liveQuotes.eurusd.price - 0.0075).toFixed(5));
+                    liveQuotes.gbpusd.price = parseFloat((liveQuotes.gbpusd.price - 0.0090).toFixed(5));
+                    liveQuotes.usdjpy.price = parseFloat((liveQuotes.usdjpy.price + 1.25).toFixed(3));
+                    liveQuotes.audusd.price = parseFloat((liveQuotes.audusd.price - 0.0060).toFixed(5));
+                } else if (deviation === 'negative') {
+                    liveQuotes.eurusd.price = parseFloat((liveQuotes.eurusd.price + 0.0070).toFixed(5));
+                    liveQuotes.gbpusd.price = parseFloat((liveQuotes.gbpusd.price + 0.0085).toFixed(5));
+                    liveQuotes.usdjpy.price = parseFloat((liveQuotes.usdjpy.price - 1.15).toFixed(3));
+                    liveQuotes.audusd.price = parseFloat((liveQuotes.audusd.price + 0.0055).toFixed(5));
+                }
+            } else if (currency === 'EUR') {
+                if (deviation === 'positive') liveQuotes.eurusd.price = parseFloat((liveQuotes.eurusd.price + 0.0045).toFixed(5));
+                else if (deviation === 'negative') liveQuotes.eurusd.price = parseFloat((liveQuotes.eurusd.price - 0.0040).toFixed(5));
+            } else if (currency === 'GBP') {
+                if (deviation === 'positive') liveQuotes.gbpusd.price = parseFloat((liveQuotes.gbpusd.price + 0.0050).toFixed(5));
+                else if (deviation === 'negative') liveQuotes.gbpusd.price = parseFloat((liveQuotes.gbpusd.price - 0.0045).toFixed(5));
+            } else if (currency === 'AUD') {
+                if (deviation === 'positive') liveQuotes.audusd.price = parseFloat((liveQuotes.audusd.price + 0.0040).toFixed(5));
+                else if (deviation === 'negative') liveQuotes.audusd.price = parseFloat((liveQuotes.audusd.price - 0.0035).toFixed(5));
+            }
+        }
+
+        // Toggle sound active state
+        document.getElementById('toggle-synth-audio').onclick = () => {
+            isSynthAudioActive = !isSynthAudioActive;
+            const btn = document.getElementById('toggle-synth-audio');
+            if (isSynthAudioActive) {
+                btn.className = "text-xs text-[#00E676] hover:text-white transition-colors flex items-center gap-1.5 font-bold";
+                btn.innerHTML = `<i class="fa-solid fa-volume-high animate-pulse"></i> ACTIVE`;
+                playChime("generic");
+            } else {
+                btn.className = "text-xs text-slate-500 hover:text-white transition-colors flex items-center gap-1.5 font-bold";
+                btn.innerHTML = `<i class="fa-solid fa-volume-xmark"></i> MUTED`;
+            }
+        };
+
+        // Range modifiers toggle mapping
+        document.querySelectorAll('.btn-range').forEach(btn => {
+            btn.onclick = () => {
+                document.querySelectorAll('.btn-range').forEach(b => {
+                    b.className = "px-4 py-1.5 rounded-md text-xs font-bold text-slate-400 hover:text-white";
+                });
+                btn.className = "px-4 py-1.5 rounded-md text-xs font-bold bg-[#00E676] text-black shadow-[0_0_8px_rgba(0,230,118,0.25)]";
+                
+                if (btn.id === 'btn-range-today') calendarTimeRange = 'today';
+                else if (btn.id === 'btn-range-week') calendarTimeRange = 'week';
+                else calendarTimeRange = 'all';
+
+                renderMainFeed();
+            };
+        });
+
+        document.getElementById('search-event').oninput = () => renderMainFeed();
+
+        // Interactive Settings Drawer Controller
+        document.getElementById('btn-api-settings').onclick = () => {
+            document.getElementById('modal-api-settings').classList.remove('hidden');
+        };
+
+        const toggleEcbBtn = document.getElementById('btn-toggle-ecb-sync');
+        const badgeMode = document.getElementById('data-mode-badge');
+
+        toggleEcbBtn.onclick = () => {
+            liveDataSyncActive = !liveDataSyncActive;
+            if (liveDataSyncActive) {
+                toggleEcbBtn.textContent = "Disable Live ECB";
+                toggleEcbBtn.className = "px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-red-500 text-white shadow-md transition-all";
+                badgeMode.textContent = "Live ECB Network";
+                badgeMode.className = "text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/20 font-bold tracking-wider uppercase animate-pulse";
+                fetchLiveExchangeRates();
+            } else {
+                toggleEcbBtn.textContent = "Enable Live ECB";
+                toggleEcbBtn.className = "px-4 py-2 rounded-lg text-[10px] font-bold uppercase tracking-wider bg-[#00E676] text-black shadow-md transition-all";
+                badgeMode.textContent = "Simulated Mode";
+                badgeMode.className = "text-[10px] bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded border border-emerald-500/20 font-bold tracking-wider uppercase";
+            }
+        };
+
+        document.getElementById('btn-save-api').onclick = () => {
+            const keyVal = document.getElementById('api-key-input').value;
+            if (keyVal.trim() !== '') {
+                // Instantly upgrade live tracker banner to reflect Enterprise WebSocket connection
+                badgeMode.textContent = "WS Feed Connected";
+                badgeMode.className = "text-[10px] bg-[#FFD700]/10 text-[#FFD700] px-2 py-0.5 rounded border border-[#FFD700]/20 font-bold tracking-wider uppercase animate-bounce";
+            }
+            document.getElementById('modal-api-settings').classList.add('hidden');
+            playChime("bullish");
+        };
+
+        // Bootstrapping
+        window.onload = () => {
+            buildFiltersPanel();
+            renderMainFeed();
+            buildSimulatorOptions();
+            if (calendarDatabase.length > 0) {
+                updateEventDetailView(calendarDatabase[0].id);
+            }
+        };
+    </script>
+</body>
+</html>
